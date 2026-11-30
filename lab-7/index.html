@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSummit — Международная IT-конференция</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <strong>TechSummit</strong>
+            </a>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="#about">О конференции</a></li>
+                    <li><a href="#speakers">Спикеры</a></li>
+                    <li><a href="#program">Программа</a></li>
+                    <li><a href="#tickets">Билеты</a></li>
+                    <li><a href="#register">Регистрация</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls">
+                <button type="button" id="view-toggle" class="btn btn-outline" aria-pressed="false">
+                    Режим: Desktop
+                </button>
+                <a href="#register" class="btn btn-primary">Купить билет</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero + Дата и место -->
+        <section id="about" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="badge">Международная IT-конференция</span>
+                    <h1>Технологии сегодня — <span>возможности завтра</span></h1>
+                    <p>Три дня идей, знаний и новых контактов для профессионалов и энтузиастов веб-разработки, AI и продуктового дизайна.</p>
+
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <strong>Дата проведения</strong>
+                            <time datetime="2025-05-15">15–17 мая 2025</time>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Место проведения</strong>
+                            <span>Москва, ЦМТ, Краснопресненская наб., 12</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#register" class="btn btn-primary btn-large">Купить билет &rarr;</a>
+                        <a href="#program" class="btn btn-secondary btn-large">Посмотреть программу</a>
+                    </div>
+                </div>
+
+                <div class="hero-media">
+                    <img src="images/hero.jpg" alt="Зал IT-конференции TechSummit">
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества / ключевые показатели (Grid 5 колонок) -->
+        <section class="highlights container">
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <strong>50+</strong>
+                    <span>спикеров из топ-компаний</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>3</strong>
+                    <span>потока докладов</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>1000+</strong>
+                    <span>участников офлайн и онлайн</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>Нетворкинг</strong>
+                    <span>встречи и разбор кейсов</span>
+                </div>
+                <div class="highlight-card">
+                    <strong>Выставка</strong>
+                    <span>современных IT-решений</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Спикеры (Grid 4 колонки) -->
+        <section id="speakers" class="speakers container">
+            <div class="section-head">
+                <h2>Спикеры конференции</h2>
+                <p>Практики индустрии с реальным опытом запуска масштабных продуктов</p>
+            </div>
+
+            <div class="speakers-grid">
+                <article class="speaker-card">
+                    <img src="images/speaker1.jpg" alt="Алексей Смирнов">
+                    <div class="speaker-body">
+                        <h3>Алексей Смирнов</h3>
+                        <p class="role">CTO, ТехноСофт</p>
+                        <p class="talk-topic">«Будущее веб-разработки»</p>
+                        <span class="tag">Веб-технологии</span>
+                    </div>
+                </article>
+
+                <article class="speaker-card">
+                    <img src="images/speaker2.jpg" alt="Мария Ковалева">
+                    <div class="speaker-body">
+                        <h3>Мария Ковалева</h3>
+                        <p class="role">Product Lead, CloudTech</p>
+                        <p class="talk-topic">«Продуктовый подход в 2025»</p>
+                        <span class="tag">Продукты</span>
+                    </div>
+                </article>
+
+                <article class="speaker-card">
+                    <img src="images/speaker3.jpg" alt="Илья Петров">
+                    <div class="speaker-body">
+                        <h3>Илья Петров</h3>
+                        <p class="role">AI Researcher, NeuronLab</p>
+                        <p class="talk-topic">«ИИ в реальных бизнес-задачах»</p>
+                        <span class="tag">Искусственный интеллект</span>
+                    </div>
+                </article>
+
+                <article class="speaker-card">
+                    <img src="images/speaker4.jpg" alt="Ольга Васильева">
+                    <div class="speaker-body">
+                        <h3>Ольга Васильева</h3>
+                        <p class="role">UX Director, DesignPro</p>
+                        <p class="talk-topic">«Дизайн, который работает»</p>
+                        <span class="tag">Дизайн</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Программа и доклады (Grid на Desktop -> последовательные карточки на Mobile) -->
+        <section id="program" class="program container">
+            <div class="section-head">
+                <h2>Программа и доклады</h2>
+                <div class="program-days">
+                    <span class="day-pill active">15 мая</span>
+                    <span class="day-pill">16 мая</span>
+                    <span class="day-pill">17 мая</span>
+                </div>
+            </div>
+
+            <div class="schedule-list">
+                <article class="schedule-item">
+                    <div class="schedule-time">
+                        <time datetime="10:00">10:00 – 11:00</time>
+                        <span class="hall">Главная сцена</span>
+                    </div>
+                    <div class="schedule-info">
+                        <h3>Открытие конференции и ключевые тренды</h3>
+                        <p>Обзор развития фронтенда, облачной архитектуры и инструментов разработки.</p>
+                    </div>
+                    <div class="schedule-speaker">
+                        <strong>Алексей Громов</strong>
+                        <span>Программный директор</span>
+                    </div>
+                </article>
+
+                <article class="schedule-item">
+                    <div class="schedule-time">
+                        <time datetime="11:30">11:30 – 12:30</time>
+                        <span class="hall">Зал 1</span>
+                    </div>
+                    <div class="schedule-info">
+                        <h3>Будущее веб-разработки</h3>
+                        <p>Современные методы компоновки, производительность браузеров и архитектура приложений.</p>
+                    </div>
+                    <div class="schedule-speaker">
+                        <strong>Алексей Смирнов</strong>
+                        <span>CTO, ТехноСофт</span>
+                    </div>
+                </article>
+
+                <article class="schedule-item">
+                    <div class="schedule-time">
+                        <time datetime="14:00">14:00 – 15:00</time>
+                        <span class="hall">Зал 2</span>
+                    </div>
+                    <div class="schedule-info">
+                        <h3>ИИ в реальных бизнес-задачах</h3>
+                        <p>Интеграция языковых моделей и автоматизация рабочих процессов без лишних затрат.</p>
+                    </div>
+                    <div class="schedule-speaker">
+                        <strong>Илья Петров</strong>
+                        <span>AI Researcher, NeuronLab</span>
+                    </div>
+                </article>
+
+                <article class="schedule-item">
+                    <div class="schedule-time">
+                        <time datetime="15:30">15:30 – 16:30</time>
+                        <span class="hall">Зал 1</span>
+                    </div>
+                    <div class="schedule-info">
+                        <h3>Продуктовый подход в 2025</h3>
+                        <p>Как проверять гипотезы, проектировать интерфейсы и измерять пользу для пользователей.</p>
+                    </div>
+                    <div class="schedule-speaker">
+                        <strong>Мария Ковалева</strong>
+                        <span>Product Lead, CloudTech</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Тарифы участия (Grid 3 колонки) -->
+        <section id="tickets" class="tariffs container">
+            <div class="section-head">
+                <h2>Тарифы участия</h2>
+            </div>
+
+            <div class="tariffs-grid">
+                <article class="tariff-card">
+                    <h3>Стандарт</h3>
+                    <div class="price">9 900 &#8381;</div>
+                    <ul>
+                        <li>Доступ ко всем докладам</li>
+                        <li>Материалы конференции</li>
+                        <li>Кофе-брейки</li>
+                    </ul>
+                    <a href="#register" class="btn btn-outline">Купить билет</a>
+                </article>
+
+                <article class="tariff-card featured">
+                    <span class="popular-badge">Популярный</span>
+                    <h3>Бизнес</h3>
+                    <div class="price">17 900 &#8381;</div>
+                    <ul>
+                        <li>Всё из тарифа «Стандарт»</li>
+                        <li>Доступ к закрытому нетворкингу</li>
+                        <li>Запись докладов (6 месяцев)</li>
+                        <li>Участие в вечернем приёме</li>
+                    </ul>
+                    <a href="#register" class="btn btn-primary">Купить билет</a>
+                </article>
+
+                <article class="tariff-card">
+                    <h3>VIP</h3>
+                    <div class="price">29 900 &#8381;</div>
+                    <ul>
+                        <li>Всё из тарифа «Бизнес»</li>
+                        <li>Отдельная зона в зале</li>
+                        <li>Личные встречи со спикерами</li>
+                        <li>Эксклюзивные материалы</li>
+                    </ul>
+                    <a href="#register" class="btn btn-outline">Купить билет</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Регистрация участников (Flexbox) -->
+        <section id="register" class="registration container">
+            <div class="register-box">
+                <div class="register-text">
+                    <h2>Станьте частью главного IT-события года</h2>
+                    <p>Обменивайтесь опытом, находите партнёров и открывайте новые возможности. Оставьте заявку на участие прямо сейчас.</p>
+                </div>
+
+                <form class="register-form" action="#">
+                    <div class="form-row">
+                        <label for="user-name" class="visually-hidden">Ваше имя</label>
+                        <input type="text" id="user-name" placeholder="Имя и фамилия" required>
+
+                        <label for="user-email" class="visually-hidden">Электронная почта</label>
+                        <input type="email" id="user-email" placeholder="Ваш e-mail" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="user-tariff" class="visually-hidden">Тариф</label>
+                        <select id="user-tariff">
+                            <option value="standard">Тариф: Стандарт (9 900 ₽)</option>
+                            <option value="business" selected>Тариф: Бизнес (17 900 ₽)</option>
+                            <option value="vip">Тариф: VIP (29 900 ₽)</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Зарегистрироваться &rarr;</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>TechSummit</strong>
+                <p>&copy; 2026 TechSummit. Все права защищены.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="#about">О конференции</a>
+                <a href="#program">Программа</a>
+                <a href="#speakers">Спикеры</a>
+                <a href="#tickets">Билеты</a>
+            </nav>
+            <address class="footer-contacts">
+                <a href="mailto:info@techsummit.ru">info@techsummit.ru</a>
+                <span>Москва, ЦМТ</span>
+            </address>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('view-toggle');
+        toggleBtn.addEventListener('click', () => {
+            const isMobile = document.body.classList.toggle('mobile-view');
+            toggleBtn.textContent = isMobile ? 'Режим: Mobile' : 'Режим: Desktop';
+            toggleBtn.setAttribute('aria-pressed', isMobile);
+        });
+    </script>
+</body>
+</html>

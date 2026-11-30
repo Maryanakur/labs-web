@@ -4,7 +4,13 @@
     padding: 0;
     box-sizing: border-box;
 }
+p.test-text { 
+    color: green; 
+}5
 
+#special-text { 
+    color: red; 
+}
 body {
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.6;

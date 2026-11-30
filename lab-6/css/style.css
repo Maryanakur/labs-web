@@ -17,6 +17,13 @@
     padding: 0;
 }
 
+#special-text { 
+    color: red; 
+}
+p.test-text { 
+    color: green; 
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: var(--bg-color);
