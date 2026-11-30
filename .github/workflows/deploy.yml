@@ -1,3 +1,4 @@
+
 name: Deploy Lab 10
 
 on:
@@ -17,6 +18,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -43,4 +48,5 @@ jobs:
           path: lab-10/dist
 
       - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v4
