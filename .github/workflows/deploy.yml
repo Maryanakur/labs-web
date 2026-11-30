@@ -38,14 +38,26 @@ jobs:
         working-directory: lab-10
         run: npm ci
 
-      - name: Build
+      - name: Build Lab 10
         working-directory: lab-10
         run: npm run build
 
-      - name: Prepare Pages artifact
+      - name: Copy all laboratories
         run: |
+          mkdir -p _site
+          rsync -av \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='_site/' \
+            ./ _site/
+
+      - name: Replace Lab 10 with built version
+        run: |
+          rm -rf _site/lab-10
           mkdir -p _site/lab-10
           cp -a lab-10/dist/. _site/lab-10/
+          touch _site/.nojekyll
 
       - name: Upload
         uses: actions/upload-pages-artifact@v3
