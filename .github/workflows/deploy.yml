@@ -42,10 +42,15 @@ jobs:
         working-directory: lab-10
         run: npm run build
 
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site/lab-10
+          cp -a lab-10/dist/. _site/lab-10/
+
       - name: Upload
         uses: actions/upload-pages-artifact@v3
         with:
-          path: lab-10/dist
+          path: _site
 
       - name: Deploy
         id: deployment
