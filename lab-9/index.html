@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная викторина — Практическая работа №9</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="quiz-app">
+        <header class="quiz-header">
+            <div class="quiz-top">
+                <span class="quiz-tag">Вариант 14 · DOM &amp; JS</span>
+                <span id="question-counter" class="quiz-counter">Вопрос 1 из 5</span>
+            </div>
+            <h1>Интерактивная викторина</h1>
+            <div class="progress-track" aria-hidden="true">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </header>
+
+        <!-- Экран вопроса -->
+        <section id="question-screen" class="quiz-screen" aria-live="polite">
+            <p id="question-topic" class="question-topic">Тема вопроса</p>
+            <h2 id="question-text" class="question-text">Текст вопроса</h2>
+
+            <div id="options-list" class="options-list" role="group" aria-label="Варианты ответа"></div>
+
+            <div id="feedback-box" class="feedback-box is-hidden" role="status"></div>
+
+            <div class="quiz-actions">
+                <button type="button" id="next-btn" class="btn btn-primary" disabled>Следующий вопрос</button>
+            </div>
+        </section>
+
+        <!-- Итоговый экран -->
+        <section id="result-screen" class="quiz-screen is-hidden" aria-live="polite">
+            <p class="question-topic">Викторина завершена</p>
+            <h2 id="result-title" class="result-title">Ваш результат</h2>
+            <p id="result-score" class="result-score"></p>
+            <p id="result-comment" class="result-comment"></p>
+
+            <ul id="summary-list" class="summary-list"></ul>
+
+            <div class="quiz-actions">
+                <button type="button" id="restart-btn" class="btn btn-primary">Пройти заново</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
