@@ -3,50 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интерактивная викторина — Практическая работа №9</title>
+    <title>EduPlatform — Личный кабинет студента</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="quiz-app">
-        <header class="quiz-header">
-            <div class="quiz-top">
-                <span class="quiz-tag">Вариант 14 · DOM &amp; JS</span>
-                <span id="question-counter" class="quiz-counter">Вопрос 1 из 5</span>
+    <div class="dashboard">
+        <!-- Левый сайдбар (2) -->
+        <aside class="sidebar" aria-label="Боковая навигация">
+            <div class="brand">
+                <img class="brand-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="EduPlatform" width="38" height="38">
+                <div class="brand-text">
+                    <span class="brand-name">EduPlatform</span>
+                    <span class="brand-sub">Онлайн-обучение</span>
+                </div>
             </div>
-            <h1>Интерактивная викторина</h1>
-            <div class="progress-track" aria-hidden="true">
-                <div id="progress-bar" class="progress-fill"></div>
+
+            <nav class="nav-menu">
+                <a href="#top" class="nav-item is-active">
+                    <span class="nav-icon" aria-hidden="true">🏠</span>
+                    <span>Главная</span>
+                    <span class="badge badge-danger">2</span>
+                </a>
+                <a href="#courses-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">📖</span>
+                    <span>Курсы</span>
+                </a>
+                <a href="#courses-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">🗂️</span>
+                    <span>Мои курсы</span>
+                </a>
+                <a href="#assignments-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">✅</span>
+                    <span>Задания</span>
+                    <span class="badge badge-danger">5</span>
+                </a>
+                <a href="#calendar-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">📅</span>
+                    <span>Календарь</span>
+                </a>
+                <a href="#progress-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">📈</span>
+                    <span>Успеваемость</span>
+                </a>
+                <a href="#assignments-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">💬</span>
+                    <span>Сообщения</span>
+                    <span class="badge badge-danger">3</span>
+                </a>
+                <a href="#certificates-section" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">🏅</span>
+                    <span>Сертификаты</span>
+                </a>
+                <a href="#top" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">⚙️</span>
+                    <span>Настройки</span>
+                </a>
+            </nav>
+
+            <div class="premium-card">
+                <div class="premium-badge" aria-hidden="true">👑</div>
+                <h2 class="premium-title">Премиум-доступ</h2>
+                <p class="premium-desc">Больше курсов, сертификатов и функций</p>
+                <button type="button" class="btn-premium">Перейти</button>
             </div>
-        </header>
+        </aside>
 
-        <!-- Экран вопроса -->
-        <section id="question-screen" class="quiz-screen" aria-live="polite">
-            <p id="question-topic" class="question-topic">Тема вопроса</p>
-            <h2 id="question-text" class="question-text">Текст вопроса</h2>
+        <!-- Основная область -->
+        <div class="main-wrapper" id="top">
+            <!-- Шапка (1 и 3) -->
+            <header class="topbar">
+                <div class="welcome-block">
+                    <h1>Добро пожаловать, Анна! 👋</h1>
+                    <p>Продолжайте обучение и достигайте своих целей</p>
+                </div>
 
-            <div id="options-list" class="options-list" role="group" aria-label="Варианты ответа"></div>
+                <div class="topbar-right">
+                    <label class="search-box">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="search-input" placeholder="Поиск по курсам, урокам, преподавателям...">
+                    </label>
 
-            <div id="feedback-box" class="feedback-box is-hidden" role="status"></div>
+                    <button type="button" class="icon-btn" aria-label="Уведомления">
+                        <span aria-hidden="true">🔔</span>
+                        <span class="notif-dot">3</span>
+                    </button>
 
-            <div class="quiz-actions">
-                <button type="button" id="next-btn" class="btn btn-primary" disabled>Следующий вопрос</button>
-            </div>
-        </section>
+                    <div class="user-profile">
+                        <div class="avatar" aria-hidden="true">АС</div>
+                        <div class="user-meta">
+                            <span class="user-name">Анна Смирнова</span>
+                            <span class="user-role">Студент</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-        <!-- Итоговый экран -->
-        <section id="result-screen" class="quiz-screen is-hidden" aria-live="polite">
-            <p class="question-topic">Викторина завершена</p>
-            <h2 id="result-title" class="result-title">Ваш результат</h2>
-            <p id="result-score" class="result-score"></p>
-            <p id="result-comment" class="result-comment"></p>
+            <main class="content">
+                <!-- 4. Ключевые показатели -->
+                <section class="kpi-grid" aria-label="Ключевые показатели">
+                    <article class="card kpi-card">
+                        <div class="kpi-icon icon-blue" aria-hidden="true">📘</div>
+                        <div>
+                            <div class="kpi-label">Мои курсы</div>
+                            <div class="kpi-value">6</div>
+                            <div class="kpi-delta text-green">+2 новых</div>
+                        </div>
+                    </article>
 
-            <ul id="summary-list" class="summary-list"></ul>
+                    <article class="card kpi-card">
+                        <div class="kpi-icon icon-green" aria-hidden="true">✔️</div>
+                        <div>
+                            <div class="kpi-label">Завершено уроков</div>
+                            <div class="kpi-value">24</div>
+                            <div class="kpi-delta text-green">+6 на этой неделе</div>
+                        </div>
+                    </article>
 
-            <div class="quiz-actions">
-                <button type="button" id="restart-btn" class="btn btn-primary">Пройти заново</button>
-            </div>
-        </section>
-    </main>
+                    <article class="card kpi-card">
+                        <div class="kpi-icon icon-purple" aria-hidden="true">🕒</div>
+                        <div>
+                            <div class="kpi-label">Время обучения</div>
+                            <div class="kpi-value">12 ч 40 мин</div>
+                            <div class="kpi-delta text-green">+20% к прошлой неделе</div>
+                        </div>
+                    </article>
+
+                    <article class="card kpi-card">
+                        <div class="kpi-icon icon-amber" aria-hidden="true">⭐</div>
+                        <div>
+                            <div class="kpi-label">Средний балл</div>
+                            <div class="kpi-value">4.8</div>
+                            <div class="kpi-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 5 и 6. Продолжить обучение + Мои цели -->
+                <section class="row-60-40">
+                    <article class="card continue-card">
+                        <div class="section-head">
+                            <h2>Продолжить обучение</h2>
+                        </div>
+                        <div class="continue-body">
+                            <img class="continue-thumb" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Логотип Python">
+                            <div class="continue-info">
+                                <h3>Python для начинающих</h3>
+                                <p class="continue-lesson">Урок 5. Функции в Python</p>
+                                <div class="progress-row">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%;"></div>
+                                    </div>
+                                    <span class="progress-pct">60%</span>
+                                </div>
+                                <div class="continue-actions">
+                                    <button type="button" class="btn-primary">Продолжить</button>
+                                    <span class="lessons-left">Осталось 3 урока</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card goals-card">
+                        <div class="section-head">
+                            <h2>Мои цели</h2>
+                        </div>
+                        <div class="goals-body">
+                            <div class="donut-box">
+                                <div class="donut" style="--pct: 75%;" aria-hidden="true">
+                                    <div class="donut-center">
+                                        <strong>75%</strong>
+                                        <span>Курс завершён</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="goals-list">
+                                <li class="goal-item is-done">
+                                    <span class="goal-check">✓</span>
+                                    <span>Завершить курс Python</span>
+                                </li>
+                                <li class="goal-item">
+                                    <span class="goal-check"></span>
+                                    <span>Пройти курс по SQL</span>
+                                </li>
+                                <li class="goal-item">
+                                    <span class="goal-check"></span>
+                                    <span>Получить сертификат</span>
+                                </li>
+                                <li class="goal-item">
+                                    <span class="goal-check"></span>
+                                    <span>Изучить веб-разработку</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#courses-section" class="card-link">Посмотреть все цели →</a>
+                    </article>
+                </section>
+
+                <!-- 7 и 8. Мои курсы + Календарь -->
+                <section class="row-60-40" id="courses-section">
+                    <article class="card">
+                        <div class="section-head">
+                            <h2>Мои курсы</h2>
+                            <a href="#courses-section" class="section-link">Все курсы →</a>
+                        </div>
+                        <div class="courses-grid">
+                            <div class="course-item searchable">
+                                <div class="course-banner banner-python">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="36" height="36">
+                                </div>
+                                <div class="course-body">
+                                    <h3>Python для начинающих</h3>
+                                    <p>12 уроков</p>
+                                    <div class="mini-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%;"></div>
+                                        </div>
+                                        <span>60%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-item searchable">
+                                <div class="course-banner banner-web">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="36" height="36">
+                                </div>
+                                <div class="course-body">
+                                    <h3>Веб-разработка HTML, CSS, JS</h3>
+                                    <p>24 урока</p>
+                                    <div class="mini-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 25%;"></div>
+                                        </div>
+                                        <span>25%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-item searchable">
+                                <div class="course-banner banner-sql">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" width="36" height="36">
+                                </div>
+                                <div class="course-body">
+                                    <h3>Базы данных и SQL</h3>
+                                    <p>18 уроков</p>
+                                    <div class="mini-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 0%;"></div>
+                                        </div>
+                                        <span>0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-item searchable">
+                                <div class="course-banner banner-ux">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="UI/UX" width="36" height="36">
+                                </div>
+                                <div class="course-body">
+                                    <h3>UI/UX дизайн с нуля</h3>
+                                    <p>16 уроков</p>
+                                    <div class="mini-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill fill-green" style="width: 100%;"></div>
+                                        </div>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card calendar-card" id="calendar-section">
+                        <div class="section-head">
+                            <h2>Календарь</h2>
+                        </div>
+                        <div class="calendar-split">
+                            <div class="calendar-month">
+                                <div class="cal-header">
+                                    <button type="button" class="cal-nav" aria-label="Предыдущий месяц">‹</button>
+                                    <strong>Октябрь 2026</strong>
+                                    <button type="button" class="cal-nav" aria-label="Следующий месяц">›</button>
+                                </div>
+                                <div class="cal-weekdays">
+                                    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                                </div>
+                                <div class="cal-days" id="calendar-days"></div>
+                            </div>
+
+                            <div class="events-box">
+                                <h3>События на сегодня</h3>
+                                <ul class="events-list" id="events-list">
+                                    <li>
+                                        <span class="event-time">10:00</span>
+                                        <div>
+                                            <strong>Вебинар</strong>
+                                            <span>Введение в SQL</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="event-time">13:00</span>
+                                        <div>
+                                            <strong>Практическое задание</strong>
+                                            <span>Python. Функции</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="event-time">16:00</span>
+                                        <div>
+                                            <strong>Консультация</strong>
+                                            <span>Ответы на вопросы</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <a href="#calendar-section" class="section-link">Все события →</a>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 9, 10 и 11. Последние задания + Успеваемость + Сертификаты -->
+                <section class="row-bottom">
+                    <article class="card" id="assignments-section">
+                        <div class="section-head">
+                            <h2>Последние задания</h2>
+                            <a href="#assignments-section" class="section-link">Все задания →</a>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="assignments-table">
+                                <thead>
+                                    <tr>
+                                        <th>Название</th>
+                                        <th>Курс</th>
+                                        <th>Срок сдачи</th>
+                                        <th>Статус</th>
+                                        <th>Оценка</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="searchable">
+                                        <td>📄 Практика: Функции</td>
+                                        <td>Python</td>
+                                        <td>16 окт. 2026</td>
+                                        <td><span class="status status-review">На проверке</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr class="searchable">
+                                        <td>📝 Тест: Основы HTML</td>
+                                        <td>Веб-разработка</td>
+                                        <td>14 окт. 2026</td>
+                                        <td><span class="status status-done">Завершено</span></td>
+                                        <td><strong>95%</strong></td>
+                                    </tr>
+                                    <tr class="searchable">
+                                        <td>💾 Проект: База данных</td>
+                                        <td>SQL</td>
+                                        <td>20 окт. 2026</td>
+                                        <td><span class="status status-work">В работе</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr class="searchable">
+                                        <td>🎨 Дизайн-макет</td>
+                                        <td>UI/UX</td>
+                                        <td>12 окт. 2026</td>
+                                        <td><span class="status status-late">Просрочено</span></td>
+                                        <td><strong>70%</strong></td>
+                                    </tr>
+                                    <tr class="searchable">
+                                        <td>🧪 Итоговый тест</td>
+                                        <td>Python</td>
+                                        <td>25 окт. 2026</td>
+                                        <td><span class="status status-todo">Не начато</span></td>
+                                        <td>—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="card" id="progress-section">
+                        <div class="section-head">
+                            <h2>Успеваемость</h2>
+                            <select class="period-select" aria-label="Период">
+                                <option>Последние 6 месяцев</option>
+                                <option>Весь семестр</option>
+                            </select>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="dot dot-blue"></i> Тесты</span>
+                            <span><i class="dot dot-green"></i> Задания</span>
+                            <span><i class="dot dot-purple"></i> Проекты</span>
+                        </div>
+                        <svg class="line-chart" viewBox="0 0 320 150" role="img" aria-label="График успеваемости">
+                            <line x1="30" y1="20" x2="305" y2="20" class="grid-line" />
+                            <line x1="30" y1="55" x2="305" y2="55" class="grid-line" />
+                            <line x1="30" y1="90" x2="305" y2="90" class="grid-line" />
+                            <line x1="30" y1="125" x2="305" y2="125" class="grid-line" />
+                            <text x="6" y="24" class="chart-label">100</text>
+                            <text x="12" y="59" class="chart-label">60</text>
+                            <text x="12" y="94" class="chart-label">20</text>
+                            <text x="18" y="129" class="chart-label">0</text>
+
+                            <polyline fill="none" stroke="#2563eb" stroke-width="2.5"
+                                points="38,95 82,82 126,68 170,58 214,42 258,34" />
+                            <polyline fill="none" stroke="#16a34a" stroke-width="2.5"
+                                points="38,108 82,92 126,78 170,66 214,52 258,44" />
+                            <polyline fill="none" stroke="#8b5cf6" stroke-width="2.5"
+                                points="38,118 82,106 126,96 170,84 214,72 258,62" />
+
+                            <text x="30" y="144" class="chart-label">Май</text>
+                            <text x="74" y="144" class="chart-label">Июн</text>
+                            <text x="118" y="144" class="chart-label">Июл</text>
+                            <text x="162" y="144" class="chart-label">Авг</text>
+                            <text x="206" y="144" class="chart-label">Сен</text>
+                            <text x="250" y="144" class="chart-label">Окт</text>
+                        </svg>
+                        <div class="stat-pills">
+                            <div class="stat-pill">
+                                <strong>24</strong>
+                                <span>Пройдено тестов</span>
+                            </div>
+                            <div class="stat-pill">
+                                <strong>4.8</strong>
+                                <span>Средний балл</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" id="certificates-section">
+                        <div class="section-head">
+                            <h2>Сертификаты</h2>
+                            <a href="#certificates-section" class="section-link">Все →</a>
+                        </div>
+                        <div class="certs-list">
+                            <div class="cert-item searchable">
+                                <div class="cert-badge">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="24" height="24">
+                                </div>
+                                <div>
+                                    <h3>Python для начинающих</h3>
+                                    <p>Получен 18 окт. 2026</p>
+                                </div>
+                            </div>
+                            <div class="cert-item searchable">
+                                <div class="cert-badge cert-web">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="Веб-разработка" width="24" height="24">
+                                </div>
+                                <div>
+                                    <h3>Основы веб-разработки</h3>
+                                    <p>Получен 2 сент. 2026</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
 
     <script src="js/script.js"></script>
 </body>
