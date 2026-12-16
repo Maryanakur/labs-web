@@ -148,16 +148,16 @@
                             <img class="continue-thumb" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Логотип Python">
                             <div class="continue-info">
                                 <h3>Python для начинающих</h3>
-                                <p class="continue-lesson">Урок 5. Функции в Python</p>
+                                <p class="continue-lesson" id="current-lesson">Урок 5. Функции в Python</p>
                                 <div class="progress-row">
                                     <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 60%;"></div>
+                                        <div class="progress-fill" id="continue-progress-bar" style="width: 60%;"></div>
                                     </div>
-                                    <span class="progress-pct">60%</span>
+                                    <span class="progress-pct" id="continue-progress-pct">60%</span>
                                 </div>
                                 <div class="continue-actions">
-                                    <button type="button" class="btn-primary">Продолжить</button>
-                                    <span class="lessons-left">Осталось 3 урока</span>
+                                    <button type="button" class="btn-primary" id="continue-btn">Продолжить</button>
+                                    <span class="lessons-left" id="lessons-left">Осталось 3 урока</span>
                                 </div>
                             </div>
                         </div>
@@ -169,27 +169,27 @@
                         </div>
                         <div class="goals-body">
                             <div class="donut-box">
-                                <div class="donut" style="--pct: 75%;" aria-hidden="true">
+                                <div class="donut" id="goals-donut" style="--pct: 50%;" aria-hidden="true">
                                     <div class="donut-center">
-                                        <strong>75%</strong>
-                                        <span>Курс завершён</span>
+                                        <strong id="goals-pct">50%</strong>
+                                        <span>Целей выполнено</span>
                                     </div>
                                 </div>
                             </div>
-                            <ul class="goals-list">
-                                <li class="goal-item is-done">
+                            <ul class="goals-list" id="goals-list">
+                                <li class="goal-item is-done" data-done="true">
                                     <span class="goal-check">✓</span>
                                     <span>Завершить курс Python</span>
                                 </li>
-                                <li class="goal-item">
+                                <li class="goal-item" data-done="false">
                                     <span class="goal-check"></span>
                                     <span>Пройти курс по SQL</span>
                                 </li>
-                                <li class="goal-item">
-                                    <span class="goal-check"></span>
+                                <li class="goal-item is-done" data-done="true">
+                                    <span class="goal-check">✓</span>
                                     <span>Получить сертификат</span>
                                 </li>
-                                <li class="goal-item">
+                                <li class="goal-item" data-done="false">
                                     <span class="goal-check"></span>
                                     <span>Изучить веб-разработку</span>
                                 </li>

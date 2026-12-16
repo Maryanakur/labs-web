@@ -853,3 +853,60 @@ a {
     display: block;
     object-fit: contain;
 }
+
+.progress-fill {
+    transition: width 0.35s ease;
+}
+
+.donut {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) calc(var(--pct) * 1%), #e2e8f0 0);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background 0.35s ease;
+}
+
+.donut-center {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px;
+}
+
+.donut-center strong {
+    font-size: 1rem;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.donut-center span {
+    font-size: 0.62rem;
+    color: var(--muted);
+    line-height: 1.15;
+}
+
+.goal-item {
+    cursor: pointer;
+    user-select: none;
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.goal-item:hover {
+    background-color: #f8fafc;
+}
+
+.goal-item.is-done span:last-child {
+    text-decoration: line-through;
+    color: var(--muted);
+}
