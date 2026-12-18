@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster — Интерактивная викторина</title>
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --blue-soft: #eff6ff;
+            --green: #16a34a;
+            --green-soft: #dcfce7;
+            --red: #dc2626;
+            --red-soft: #fee2e2;
+            --amber: #d97706;
+            --amber-soft: #fef3c7;
+            --purple: #7c3aed;
+            --purple-soft: #f3e8ff;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            line-height: 1.45;
+        }
+
+        .qm-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+
+        .qm-grid {
+            display: grid;
+            grid-template-columns: 185px 1.35fr 0.85fr 0.95fr 0.85fr;
+            gap: 14px;
+            padding: 16px;
+            align-items: start;
+        }
+
+        /* 1. Сайдбар QuizMaster */
+        .qm-sidebar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .qm-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px 14px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 6px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .qm-nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.86rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .qm-nav-btn:hover {
+            background: var(--blue-soft);
+            color: var(--blue);
+            transform: translateX(2px);
+        }
+
+        .qm-nav-btn.is-active {
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .qm-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        /* 2. Центральная карточка вопроса */
+        .qm-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .qm-progress-track {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .qm-progress-fill {
+            height: 100%;
+            width: 30%;
+            background: var(--blue);
+            transition: width 0.3s ease;
+        }
+
+        .qm-question-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .qm-photo-wrap {
+            width: 100%;
+            height: 155px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            background: #dbeafe;
+        }
+
+        .qm-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .qm-options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .qm-option-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            background: #ffffff;
+            color: var(--text);
+            font-size: 0.84rem;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .qm-option-btn:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: #f8fafc;
+        }
+
+        .qm-option-btn.is-selected {
+            border-color: var(--blue);
+            background: var(--blue-soft);
+            font-weight: 600;
+        }
+
+        .qm-option-btn.is-correct {
+            border-color: var(--green);
+            background: var(--green-soft);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .qm-option-btn.is-wrong {
+            border-color: var(--red);
+            background: var(--red-soft);
+            color: #7f1d1d;
+            font-weight: 600;
+        }
+
+        .qm-radio {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.5px solid #94a3b8;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .qm-option-btn.is-selected .qm-radio {
+            border: 4px solid var(--blue);
+        }
+
+        .qm-next-btn {
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--blue);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .qm-next-btn:hover:not(:disabled) {
+            background: var(--blue-dark);
+        }
+
+        .qm-next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .qm-feedback {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .qm-feedback.is-ok {
+            display: block;
+            background: var(--green-soft);
+            color: #166534;
+        }
+
+        .qm-feedback.is-bad {
+            display: block;
+            background: var(--red-soft);
+            color: #991b1b;
+        }
+
+        /* 3. Правая колонка метрик (Категория, Счёт, Серия, Прогресс, Подсказки) */
+        .qm-col-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .qm-label-sm {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .qm-cat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .qm-cat-select {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #f8fafc;
+        }
+
+        .qm-link-btn {
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .qm-stats-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .qm-big-num {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .qm-sub-num {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .qm-mini-bars {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .qm-pill-bar {
+            flex: 1;
+            height: 14px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+        }
+
+        .qm-pill-ok { background: var(--green); }
+        .qm-pill-bad { background: var(--red); }
+
+        .qm-hints-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .qm-hint-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 8px 4px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .qm-hint-btn:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: var(--blue-soft);
+        }
+
+        .qm-hint-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* 4. Таблица лидеров */
+        .qm-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 8px;
+            margin: 8px 0 12px;
+        }
+
+        .qm-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 4px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .qm-tab-btn.is-active {
+            background: var(--blue);
+            color: #ffffff;
+        }
+
+        .qm-leader-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 6px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.8rem;
+        }
+
+        .qm-leader-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qm-rank {
+            width: 16px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .qm-user-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .qm-leader-score {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .qm-me-box {
+            margin-top: 8px;
+            padding: 7px 8px;
+            border-radius: 9px;
+            background: var(--purple-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        /* 5. Архитектура приложения */
+        .qm-arch-box {
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            font-size: 0.74rem;
+        }
+
+        .qm-arch-client {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+        }
+
+        .qm-arch-api {
+            background: #f3e8ff;
+            border: 1px solid #d8b4fe;
+        }
+
+        .qm-arch-db {
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            margin-bottom: 0;
+        }
+
+        .qm-arch-title {
+            font-weight: 800;
+            font-size: 0.8rem;
+            margin-bottom: 3px;
+            color: #0f172a;
+        }
+
+        .qm-arch-box ul {
+            padding-left: 14px;
+            color: #334155;
+        }
+
+        .qm-arch-arrow {
+            text-align: center;
+            font-weight: 800;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 1180px) {
+            .qm-grid {
+                grid-template-columns: 180px 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .qm-grid, .qm-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="qm-shell">
+        <div class="qm-grid">
+            <!-- Левая навигация -->
+            <aside class="qm-sidebar" aria-label="Навигация QuizMaster">
+                <div class="qm-brand">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect width="24" height="24" rx="6" fill="#2563eb"/>
+                        <path d="M7 16L11 8L15 16M8.5 13H13.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>QuizMaster</span>
+                </div>
+                <button type="button" class="qm-nav-btn is-active" data-view="play">Главная</button>
+                <button type="button" class="qm-nav-btn" data-view="play">Играть</button>
+                <button type="button" class="qm-nav-btn" data-view="categories">Категории</button>
+                <button type="button" class="qm-nav-btn" data-view="leaderboard">Рейтинг</button>
+                <button type="button" class="qm-nav-btn" data-view="results">Мои результаты</button>
+                <button type="button" class="qm-nav-btn" data-view="settings">Настройки</button>
+            </aside>
+
+            <!-- Центральный экран вопроса -->
+            <main class="qm-card" id="quiz-main">
+                <div class="qm-top-meta">
+                    <span id="question-counter">Вопрос 1 из 4</span>
+                    <span id="question-timer">00:18</span>
+                </div>
+                <div class="qm-progress-track">
+                    <div class="qm-progress-fill" id="progress-bar"></div>
+                </div>
+
+                <h1 class="qm-question-title" id="question-text">Загрузка вопроса из PostgreSQL...</h1>
+
+                <div class="qm-photo-wrap">
+                    <img id="question-image"
+                         src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=900&q=80"
+                         alt="Иллюстрация к вопросу викторины">
+                </div>
+
+                <div class="qm-options-grid" id="options-box"></div>
+
+                <button type="button" class="qm-next-btn" id="next-btn" disabled>Далее &rarr;</button>
+                <div class="qm-feedback" id="feedback-box"></div>
+            </main>
+
+            <!-- Панель категории, счёта, серии, прогресса и подсказок -->
+            <section class="qm-col-stack" aria-label="Статистика раунда">
+                <div class="qm-card">
+                    <div class="qm-label-sm">Категория</div>
+                    <div class="qm-cat-row">
+                        <select class="qm-cat-select" id="category-select">
+                            <option value="">Все категории</option>
+                        </select>
+                        <button type="button" class="qm-link-btn" id="reset-category-btn">Сменить</button>
+                    </div>
+                </div>
+
+                <div class="qm-card qm-stats-pair">
+                    <div>
+                        <div class="qm-label-sm">Текущий счёт</div>
+                        <div class="qm-big-num" id="score-val">0</div>
+                        <div class="qm-sub-num">очков</div>
+                    </div>
+                    <div>
+                        <div class="qm-label-sm">Серия</div>
+                        <div class="qm-big-num" id="streak-val">0</div>
+                        <div class="qm-sub-num">подряд</div>
+                    </div>
+                </div>
+
+                <div class="qm-card">
+                    <div class="qm-label-sm">Прогресс</div>
+                    <div class="qm-mini-bars">
+                        <div class="qm-pill-bar qm-pill-ok" id="correct-pill">0 верно</div>
+                        <div class="qm-pill-bar qm-pill-bad" id="wrong-pill">0 ошибочно</div>
+                    </div>
+                </div>
+
+                <div class="qm-card">
+                    <div class="qm-label-sm">Подсказки</div>
+                    <div class="qm-hints-grid">
+                        <button type="button" class="qm-hint-btn" id="hint-5050">
+                            <span>50/50</span>
+                            <span id="hint-5050-count">(1)</span>
+                        </button>
+                        <button type="button" class="qm-hint-btn" id="hint-skip">
+                            <span>Пропустить</span>
+                            <span id="hint-skip-count">(1)</span>
+                        </button>
+                        <button type="button" class="qm-hint-btn" id="hint-info">
+                            <span>Справка</span>
+                            <span>(inf)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Таблица лидеров -->
+            <aside class="qm-card" aria-label="Таблица лидеров">
+                <div class="qm-label-sm" style="font-size: 0.9rem; color: #0f172a;">Таблица лидеров</div>
+                <div class="qm-tabs">
+                    <button type="button" class="qm-tab-btn is-active" data-period="all">Всё время</button>
+                    <button type="button" class="qm-tab-btn" data-period="month">Месяц</button>
+                    <button type="button" class="qm-tab-btn" data-period="week">Неделя</button>
+                </div>
+                <div id="leaderboard-list"></div>
+                <div class="qm-me-box" id="my-rank-box">
+                    <span>Вы (student)</span>
+                    <span id="my-score-badge">0 очков</span>
+                </div>
+            </aside>
+
+            <!-- Архитектура приложения -->
+            <aside class="qm-card" aria-label="Архитектура приложения">
+                <div class="qm-label-sm" style="font-size: 0.9rem; color: #0f172a;">Архитектура приложения</div>
+                <div class="qm-arch-box qm-arch-client">
+                    <div class="qm-arch-title">Клиентское приложение</div>
+                    <ul>
+                        <li>Прохождение викторины</li>
+                        <li>Отправка ответов</li>
+                        <li>Таблица лидеров</li>
+                    </ul>
+                </div>
+                <div class="qm-arch-arrow">&darr;</div>
+                <div class="qm-arch-box qm-arch-api">
+                    <div class="qm-arch-title">REST API (Node.js + Express)</div>
+                    <ul>
+                        <li>CRUD категорий и вопросов</li>
+                        <li>Проверка ответов и очков</li>
+                        <li>Валидация данных</li>
+                    </ul>
+                </div>
+                <div class="qm-arch-arrow">&darr;</div>
+                <div class="qm-arch-box qm-arch-db">
+                    <div class="qm-arch-title">PostgreSQL</div>
+                    <ul>
+                        <li>users, categories</li>
+                        <li>questions, results</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        let questions = [];
+        let index = 0;
+        let selectedOption = null;
+        let score = 0;
+        let streak = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answersLog = [];
+        let hintsLeft = { fifty: 1, skip: 1 };
+
+        const imagesByCategory = {
+            1: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=900&q=80',
+            2: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+        };
+
+        async function initCategories() {
+            const res = await fetch('/api/categories');
+            const list = await res.json();
+            const sel = document.getElementById('category-select');
+            sel.innerHTML = '<option value="">Все категории</option>';
+            list.forEach((cat) => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                opt.textContent = cat.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        async function loadQuestions() {
+            const catId = document.getElementById('category-select').value;
+            const url = catId ? `/api/questions?category=${catId}` : '/api/questions';
+            const res = await fetch(url);
+            questions = await res.json();
+            index = 0;
+            selectedOption = null;
+            score = 0;
+            streak = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            answersLog = [];
+            hintsLeft = { fifty: 1, skip: 1 };
+            document.getElementById('hint-5050').disabled = false;
+            document.getElementById('hint-skip').disabled = false;
+            document.getElementById('hint-5050-count').textContent = '(1)';
+            document.getElementById('hint-skip-count').textContent = '(1)';
+            updateStatsUI();
+            renderQuestion();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('score-val').textContent = score;
+            document.getElementById('streak-val').textContent = streak;
+            document.getElementById('correct-pill').textContent = `${correctCount} верно`;
+            document.getElementById('wrong-pill').textContent = `${wrongCount} ошибочно`;
+            document.getElementById('my-score-badge').textContent = `${score} очков`;
+        }
+
+        function renderQuestion() {
+            const feedback = document.getElementById('feedback-box');
+            feedback.className = 'qm-feedback';
+            feedback.textContent = '';
+
+            if (!questions.length) {
+                document.getElementById('question-text').textContent = 'Вопросов в этой категории пока нет.';
+                document.getElementById('options-box').innerHTML = '';
+                document.getElementById('next-btn').disabled = true;
+                return;
+            }
+
+            if (index >= questions.length) {
+                finishQuiz();
+                return;
+            }
+
+            const q = questions[index];
+            selectedOption = null;
+            document.getElementById('question-counter').textContent = `Вопрос ${index + 1} из ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${Math.round(((index + 1) / questions.length) * 100)}%`;
+            document.getElementById('question-text').textContent = q.question_text;
+
+            const imgEl = document.getElementById('question-image');
+            imgEl.src = imagesByCategory[q.category_id] || imagesByCategory[1];
+
+            const pairs = [
+                ['A', q.option_a],
+                ['B', q.option_b],
+                ['C', q.option_c],
+                ['D', q.option_d],
+            ];
+
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = pairs
+                .map(([key, val]) => `
+                    <button type="button" class="qm-option-btn" data-key="${key}">
+                        <span class="qm-radio"></span>
+                        <span>${val}</span>
+                    </button>
+                `)
+                .join('');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = 'Далее \u2192';
+
+            optionsBox.querySelectorAll('.qm-option-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    optionsBox.querySelectorAll('.qm-option-btn').forEach((b) => b.classList.remove('is-selected'));
+                    btn.classList.add('is-selected');
+                    selectedOption = btn.dataset.key;
+                    nextBtn.disabled = false;
+                });
+            });
+        }
+
+        document.getElementById('next-btn').addEventListener('click', async () => {
+            if (!selectedOption || !questions[index]) return;
+            const q = questions[index];
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+
+            const res = await fetch('/api/quiz/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ questionId: q.id, selectedOption }),
+            });
+            const check = await res.json();
+            answersLog.push({ questionId: q.id, selectedOption });
+
+            const feedback = document.getElementById('feedback-box');
+            document.querySelectorAll('.qm-option-btn').forEach((btn) => {
+                btn.disabled = true;
+                if (btn.dataset.key === check.correctOption) {
+                    btn.classList.add('is-correct');
+                } else if (btn.dataset.key === selectedOption && !check.isCorrect) {
+                    btn.classList.add('is-wrong');
+                }
+            });
+
+            if (check.isCorrect) {
+                score += check.points;
+                streak += 1;
+                correctCount += 1;
+                feedback.className = 'qm-feedback is-ok';
+                feedback.textContent = `Правильно! +${check.points} очков`;
+            } else {
+                streak = 0;
+                wrongCount += 1;
+                feedback.className = 'qm-feedback is-bad';
+                feedback.textContent = `Неверно. Правильный вариант: ${check.correctOption}`;
+            }
+
+            updateStatsUI();
+
+            setTimeout(() => {
+                index += 1;
+                renderQuestion();
+            }, 950);
+        });
+
+        document.getElementById('hint-5050').addEventListener('click', async () => {
+            const q = questions[index];
+            if (hintsLeft.fifty <= 0 || !q) return;
+
+            hintsLeft.fifty = 0;
+            document.getElementById('hint-5050').disabled = true;
+            document.getElementById('hint-5050-count').textContent = '(0)';
+
+            const res = await fetch('/api/quiz/hint-5050', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ questionId: q.id }),
+            });
+            const data = await res.json();
+            const toEliminate = data.eliminate || [];
+
+            document.querySelectorAll('.qm-option-btn').forEach((btn) => {
+                if (toEliminate.includes(btn.dataset.key)) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.35';
+                    if (btn.classList.contains('is-selected')) {
+                        btn.classList.remove('is-selected');
+                        selectedOption = null;
+                        document.getElementById('next-btn').disabled = true;
+                    }
+                }
+            });
+        });
+
+        document.getElementById('hint-skip').addEventListener('click', () => {
+            if (hintsLeft.skip <= 0 || index >= questions.length) return;
+            hintsLeft.skip = 0;
+            document.getElementById('hint-skip').disabled = true;
+            document.getElementById('hint-skip-count').textContent = '(0)';
+            index += 1;
+            renderQuestion();
+        });
+
+        document.getElementById('hint-info').addEventListener('click', () => {
+            const q = questions[index];
+            if (!q) return;
+            const feedback = document.getElementById('feedback-box');
+            feedback.className = 'qm-feedback is-ok';
+            feedback.textContent = `Сложность вопроса: ${q.difficulty} · Категория: ${q.category_name || 'Общая'}`;
+        });
+
+        async function finishQuiz() {
+            const catId = document.getElementById('category-select').value || null;
+            if (answersLog.length > 0) {
+                await fetch('/api/quiz/finish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: 1, categoryId: catId, answers: answersLog }),
+                });
+            }
+            document.getElementById('question-text').textContent = `Раунд завершён! Итоговый счёт: ${score} очков (${correctCount} из ${questions.length} верно).`;
+            document.getElementById('options-box').innerHTML = `
+                <button type="button" class="qm-next-btn" style="grid-column: 1 / -1;" onclick="loadQuestions()">Сыграть ещё раз</button>
+            `;
+            document.getElementById('next-btn').disabled = true;
+            loadLeaderboard();
+        }
+
+        async function loadLeaderboard() {
+            const res = await fetch('/api/leaderboard');
+            const rows = await res.json();
+            const listEl = document.getElementById('leaderboard-list');
+            listEl.innerHTML = rows
+                .slice(0, 5)
+                .map((row, idx) => `
+                    <div class="qm-leader-row">
+                        <div class="qm-leader-left">
+                            <span class="qm-rank">${idx + 1}</span>
+                            <span class="qm-user-dot">${row.username.slice(0, 1).toUpperCase()}</span>
+                            <span>${row.username}</span>
+                        </div>
+                        <span class="qm-leader-score">${row.total_score}</span>
+                    </div>
+                `)
+                .join('');
+        }
+
+        document.querySelectorAll('.qm-tab-btn').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.qm-tab-btn').forEach((t) => t.classList.remove('is-active'));
+                tab.classList.add('is-active');
+                loadLeaderboard();
+            });
+        });
+
+        document.getElementById('category-select').addEventListener('change', loadQuestions);
+        document.getElementById('reset-category-btn').addEventListener('click', () => {
+            document.getElementById('category-select').value = '';
+            loadQuestions();
+        });
+
+        initCategories().then(loadQuestions);
+        loadLeaderboard();
+    </script>
+</body>
+</html>
